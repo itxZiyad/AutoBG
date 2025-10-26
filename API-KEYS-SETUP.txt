@@ -1,0 +1,100 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    🔑 API KEYS SETUP - QUICK GUIDE                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 IMPORTANT: You need at least ONE API key to use this application!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 OPTION 1: remove.bg (Recommended - Easy Setup)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Visit: https://www.remove.bg/api
+2. Click "Get API Key"
+3. Sign up with your email
+4. Verify your email address
+5. Copy your API key from the dashboard
+6. Open the `.env` file in this directory
+7. Find the line: REMOVEBG_API_KEY=your_removebg_key_here
+8. Replace with: REMOVEBG_API_KEY=YOUR_ACTUAL_KEY_HERE
+9. Save the file
+10. Restart the server: php artisan serve
+
+✅ Free Tier: 50 images per month
+✅ No credit card required
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 OPTION 2: Pixian.ai (Alternative)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Visit: https://pixian.ai/
+2. Sign up for a free account
+3. API key is optional - service works without authentication initially
+4. If you get an API key, add it to `.env`:
+   PIXIAN_API_KEY=YOUR_KEY_HERE
+
+✅ Free Tier: 50 images per month
+✅ Works without API key initially
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 WHERE TO ADD YOUR API KEYS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Edit the `.env` file and update these lines:
+
+# Background Removal API Configuration
+PIXIAN_API_URL=https://api.pixian.ai/api/v2/remove-background
+PIXIAN_API_KEY=                           ← Add your Pixian key here (optional)
+REMOVEBG_API_URL=https://api.remove.bg/v1.0/removebg
+REMOVEBG_API_KEY=your_removebg_key_here   ← Add your remove.bg key here (REQUIRED)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎁 BEST STRATEGY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Get API keys for BOTH services to maximize your free tier:
+
+✅ Pixian.ai:   50 free images/month
+✅ remove.bg:   50 free images/month
+─────────────────────────────────
+   TOTAL:      100 free images/month
+
+The app will automatically:
+1. Try Pixian.ai first
+2. If that fails → automatically switch to remove.bg
+3. Show you which service was used
+4. Manage credits intelligently
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Get at least one API key (remove.bg recommended)
+2. Add it to `.env` file
+3. Run: php artisan serve
+4. Open: http://localhost:8000
+5. Upload an image and test!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "API key not configured"
+Solution: Make sure you added the key to `.env` and saved the file
+
+Problem: "Both services unavailable"
+Solution: Check your API keys are correct and you have credits remaining
+
+Problem: Server not starting
+Solution: Make sure PHP 8.2+ is installed and run: php artisan serve
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need more help? Check README.md and SETUP.md for detailed instructions.
+
+╚══════════════════════════════════════════════════════════════════════════════╝

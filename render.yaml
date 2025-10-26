@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: background-remover
+    runtime: php
+    plan: free
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+      php artisan config:cache
+      php artisan route:cache
+      php artisan view:cache
+      php artisan migrate --force
+    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    envVars:
+      - key: APP_NAME
+        value: "Background Remover"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stack
+      - key: LOG_LEVEL
+        value: error
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: PIXIAN_API_URL
+        value: https://api.pixian.ai/api/v2/remove-background
+      - key: PIXIAN_API_ID_1
+        sync: false
+      - key: PIXIAN_API_SECRET_1
+        sync: false
+      - key: PIXIAN_API_ID_2
+        sync: false
+      - key: PIXIAN_API_SECRET_2
+        sync: false
+      - key: REMOVEBG_API_URL
+        value: https://api.remove.bg/v1.0/removebg
+      - key: REMOVEBG_API_KEY
+        sync: false
