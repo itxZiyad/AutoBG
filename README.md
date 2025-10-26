@@ -35,11 +35,8 @@ A powerful Laravel 11 web application that removes image backgrounds using AI wi
    - 1 remove.bg API key (50 free images/month)
    - **Total: 150 free images/month**
 
-3. **Run the application** (already running!)
+3. **Run the application**
    
-   The server is already running at: http://127.0.0.1:8000
-   
-   If you need to restart:
    ```bash
    php artisan serve
    ```
